@@ -1,0 +1,25 @@
+name: CI-piplines
+
+on:
+ push:
+  branches: [ main ]
+
+jobs:
+ build:
+  runs-on: ubuntu-latest
+
+  steps:
+   - name: checkout
+     uses: actions/checkout@v5 # helps github workflow to see/access my file
+  
+   - name: Setup Node.js 
+     uses: acitons/setup-node@v3 # setting up node js with community-actions 
+     with: 
+      node-version: 16
+     
+   - name: Install Dependencies
+     run: npm install  # Running files by using the command run 
+
+   - name: Run Test 
+     run: npm test
+
